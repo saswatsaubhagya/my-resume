@@ -1,40 +1,22 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Young_Serif, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
-import Layout from "@/components/Layout";
-import StagewiseToolbarClient from "@/components/StagewiseToolbarClient";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const serif = Young_Serif({ variable: "--font-serif", subsets: ["latin"], weight: "400" });
+const sans = IBM_Plex_Sans({ variable: "--font-sans", subsets: ["latin"], weight: ["400", "500", "600"] });
+const mono = IBM_Plex_Mono({ variable: "--font-mono", subsets: ["latin"], weight: ["400", "500"] });
 
 export const metadata: Metadata = {
-  title: "saswat saubhagya",
-  description: "Personal portfolio and resume website",
-  icons: {
-    icon: '/favicon.png',
-  },
+  title: "Saswat Saubhagya Rout, software developer",
+  description:
+    "Senior software developer at Tech9. Backends, Flutter apps and AI-backed data pipelines, built from Bhubaneswar, India.",
+  icons: { icon: "/favicon.png" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <StagewiseToolbarClient />
-        <Layout>{children}</Layout>
-      </body>
+    <html lang="en" className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }
